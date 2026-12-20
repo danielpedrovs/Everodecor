@@ -131,6 +131,15 @@ header nav a.nav-cta {
   padding: 8px 20px;
   border-radius: var(--radius);
 }
+
+.pro-actions {
+  display: flex;
+  flex-direction: column;   /* button on top, link underneath */
+  align-items: center;      /* centres horizontally */
+  gap: 14px;
+  text-align: center;       /* keeps the link text centred if it wraps on mobile */
+}
+
 header nav a.nav-cta:hover { background: var(--sage); color: var(--white); }
 
 .nav-item { position: relative; }
