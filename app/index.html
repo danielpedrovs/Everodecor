@@ -52,7 +52,7 @@ button:hover{opacity:.88}
 .how b{display:block;margin-bottom:.3rem}
 .how p{margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .filters{display:flex;gap:.6rem;margin:1rem 0}
-.filters input{flex:1;margin:0}
+.filters input{flex:1;margin:0} 
 
 /* Profile pages */
 .profile-hero{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
@@ -84,7 +84,7 @@ const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 let me = null, profile = null, trader = null, chan = null;
 
 const DANIEL_IMG = 'daniel.webp';
-const SS_IMG = 'ssconstruction.webp'
+
 
 async function loadMe() {
   const { data: { session } } = await sb.auth.getSession();
@@ -100,7 +100,7 @@ function go(view, arg) {
   nav.innerHTML = `<a onclick="go('directory')">Find a trader</a>` + (me
     ? `<a onclick="go('requests')">My requests</a>${isT ? `<a onclick="go('tprofile')">My trader profile</a>` : ''}<a onclick="out()">Sign out</a>`
     : `<a onclick="go('auth')">Sign in</a>`);
-  ({ directory, auth, request: requestForm, requests, chat, tprofile, forgot, reset, daniel: danielProfile, SSconstruction: SSProfile })[view](arg);
+  ({ directory, auth, request: requestForm, requests, chat, tprofile, forgot, reset, daniel: danielProfile})[view](arg);
 }
 async function out() { await sb.auth.signOut(); }
 const msg = (t, el) => (el || app).insertAdjacentHTML('afterbegin', `<div class="note">${esc(t)}</div>`);
@@ -111,11 +111,7 @@ const featured = [
     rate:'47.83', badge:'2 hour minimum', rating:'5.0', reviews:'69 reviews on TaskRabbit',
     meta:'224 tasks completed · 129 indoor painting', areas:'London',
     bio:'Careful, clean and professional painting and decorating, with attention to preparation and the finish. I bring my own tools and treat every home with care.',
-    viewAction:"go('daniel')", cta:'View profile', ctaAction:"go('daniel')" },
-  { name:'SS Construction', trade:'Construction company',  photo:SS_IMG,
-    bio:'Professional company for your project.',
-    viewAction:"go('SSconstruction')", cta:'View company profile', ctaAction:"go('SSconstruction')" }
-];
+    viewAction:"go('daniel')", cta:'View profile', ctaAction:"go('daniel')" },];
 
 function traderCard(c) {
   const img = c.photo
@@ -182,28 +178,7 @@ function danielProfile() {
     <div class="review"><b>Yam M.</b><div class="stars">★★★★★</div><p>“Made a quick and very good job.”</p></div>
     <p class="muted">49 indoor painting reviews · See the complete review history on TaskRabbit.</p><a href="https://www.taskrabbit.co.uk/profile/daniels559/category/116" target="_blank" rel="noopener" style="color:var(--sage)">Read reviews on TaskRabbit</a></div>`;
 }
-function SSProfile() {
-  app.innerHTML = `<p class="muted"><a onclick="go('directory')" style="color:var(--sage);cursor:pointer">← Back to directory</a></p>
-    <div class="card"><div class="profile-hero">
-      <img class="profile-photo" src="${SS_IMG}" alt="SS Construction logo">
-      <div><h1>SS Construction</h1><b>start at £47.83 </b> Hourly rate</div><span class="tag">Construction &amp; renovation</span>
-      <p class="muted">Quality work · Fair pricing · Trusted service</p>
-      <p class="muted">📍 [Reading area, london area]</p></div>
-    </div></div>
 
-    <div class="card" style="margin-top:1rem"><h2>About us</h2>
-      <p>We are renovation specialists who turn tired spaces into something remarkable, from a single bathroom to a full refurbishment.</p></div>
-
-    <div class="card" style="margin-top:1rem"><h2>Services</h2>
-      <div class="skill-list">
-        <span class="tag">Tiling</span><span class="tag">Flooring</span><span class="tag">Bathroom fitting</span>
-        <span class="tag">Kitchen conversion</span><span class="tag">Plumbing</span><span class="tag">Landscaping</span>
-      </div></div>
-
-    <div class="card" style="margin-top:1rem"><h2>Our work</h2>
-      <p class="muted">See photos of our recent projects on Instagram.</p>
-      <a href="https://www.instagram.com/ssconstructionuk/" target="_blank" rel="noopener"><button>View our projects on Instagram</button></a></div>`;
-}
 
 /* Auth */
 function auth(mode = 'in') {
