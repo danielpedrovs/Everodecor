@@ -354,7 +354,7 @@ header .nav-sub a:hover { background: var(--sage-pale); }
 .testi-stars { color: #c99b1f; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 14px; }
 .testi-quote { font-size: 0.93rem; color: var(--charcoal-soft); font-style: italic; line-height: 1.7; margin-bottom: 18px; }
 .testi-meta { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-.testi-logo { height: 14px; object-fit: contain; opacity: 0.6; }
+  .testi-logo { height: 14px; object-fit: contain; opacity: 0.6; }
 
 /* ══════════════════════════════════════
    SERVICES

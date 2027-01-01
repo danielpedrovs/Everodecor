@@ -68,10 +68,100 @@ button:hover{opacity:.88}
   .tcard{grid-template-columns:1fr}
   .tcard-photo{width:96px;height:96px}
 }
+
+
+/* Footer */
+.site-footer {
+  background: #2B2620;
+  color: #F4EFE6;
+  padding: 3rem 1.5rem 1.5rem;
+  margin-top: 3rem;
+}
+
+.footer-inner {
+  max-width: 960px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2rem;
+}
+
+.footer-brand h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+}
+
+.footer-brand p {
+  max-width: 300px;
+  color: #D5C9BB;
+}
+
+.footer-links h3 {
+  color: #F4EFE6;
+}
+
+.footer-links a,
+.footer-bottom a {
+  display: block;
+  color: #D5C9BB;
+  text-decoration: none;
+  margin: .5rem 0;
+}
+
+.footer-links a:hover,
+.footer-bottom a:hover {
+  color: #C1683F;
+}
+
+.footer-bottom {
+  max-width: 960px;
+  margin: 2rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid #62594E;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: .85rem;
+  color: #C9C0B5;
+}
+
+@media(max-width:640px) {
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: .3rem;
+  }
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.logo span { color: var(--sage); }
+
+.testi-logo { height: 14px; object-fit: contain; opacity: 0.6; }
+
+header .logo, header .logo span {
+  text-decoration: none;
+}
+
 </style>
 </head>
 <body>
-<header><b>EveroDecor <span class="muted">Trader Network</span></b><nav id="nav"></nav></header>
+<header><a class="logo" href="/">Evero<span>Decor</span></a><nav id="nav"></nav></header>
 <main id="app">Loading…</main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.99.3/dist/umd/supabase.js"></script>
@@ -350,5 +440,38 @@ sb.auth.onAuthStateChange(async (ev, session) => {
   if (linkError && !me) { go('forgot'); msg(linkError + ' Request a new link below.'); }
 });
 </script>
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <h2>EveroDecor</h2>
+      <p>Connecting homeowners with trusted independent tradespeople across London.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Explore</h3>
+      <a href="https://everodecor.uk">EveroDecor Home</a>
+      <a href="https://everodecor.uk/#services">Painting Services London</a>
+      <a href="/app/">Trader Network</a>
+    </div>
+
+    <div class="footer-links">
+      <h3>For traders</h3>
+      <a href="/app/">Join the network</a>
+      <a href="/app/">Sign in</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2027 EveroDecor. All rights reserved.</p>
+    <a href="https://everodecor.uk">← Back to EveroDecor</a>
+  </div>
+</footer>
+
+
 </body>
 </html>
